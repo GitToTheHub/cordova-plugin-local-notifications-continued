@@ -16,7 +16,7 @@ Schedule local notifications on Android and iOS from your Cordova app. Local not
 
 Notifications can display text, play a sound, update a badge, and offer action buttons. Their appearance and behavior depend on the platform, device capabilities, and the user's notification settings.
 
-<table>
+<table align="center">
   <tr>
     <th><a href="images/android-notification-example-android17-full.png">Android 17 - Notification Drawer</a></th>
     <th><a href="images/ios-notification-example-ios27-full.png">iOS 27.2 - Notification Center</a></th>
