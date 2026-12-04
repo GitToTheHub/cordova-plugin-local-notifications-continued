@@ -1,6 +1,6 @@
 # Cordova Plugin Local Notifications — Continued
 
-<img src="images/logo.png" height="100" alt="Local Notifications plugin logo">
+<img src="images/logo.png" width="558" alt="Local Notifications plugin logo">
 
 [![npm - Latest](https://img.shields.io/npm/v/cordova-plugin-local-notifications-continued/latest?label=Latest%20Release%20(npm))](https://npmjs.com/package/cordova-plugin-local-notifications-continued)
 [![GitHub](https://img.shields.io/github/package-json/v/GitToTheHub/cordova-plugin-local-notifications-continued?label=Development%20(Git))](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued)
@@ -16,11 +16,22 @@ Schedule local notifications on Android and iOS from your Cordova app. Local not
 
 Notifications can display text, play a sound, update a badge, and offer action buttons. Their appearance and behavior depend on the platform, device capabilities, and the user's notification settings.
 
-| Android 16 - Notification Drawer | iOS 26.5 - Notification Center |
-| :--------- | :------- |
-| <img height="640" src="images/android-notification-example-android16-full.png" alt="Notification drawer showing an appointment reminder on Android 16, with the full Pixel 10 Pro emulator frame"> | <img height="640" src="images/ios-notification-example-ios26-full.png" alt="Notification Center showing an appointment reminder on iOS 26.5, with the full iPhone 17 Pro simulator frame"> |
+<table>
+  <tr>
+    <th><a href="images/android-notification-example-android17-full.png">Android 17 - Notification Drawer</a></th>
+    <th><a href="images/ios-notification-example-ios27-full.png">iOS 27.2 - Notification Center</a></th>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img width="634" src="images/notification-examples-android17-ios27.png" alt="Appointment reminder in the Android 17 Notification Drawer on a Pixel 10 Pro and the iOS 27.2 Notification Center on an iPhone 18 Pro"></td>
+  </tr>
+</table>
 
-*Notifications created with this plugin in the Pixel 10 Pro emulator (Android 16) and iPhone 17 Pro simulator (iOS 26.5), with their complete original device frames. The screenshots show the notification drawer on Android and Notification Center on iOS. Android uses the plugin's default channel importance ([`IMPORTANCE_DEFAULT`](#property-androidchannelimportance)), without requesting a heads-up banner. Appearance varies by platform, device, and notification settings.*
+*Notifications created with this plugin in the Pixel 10 Pro emulator (Android 17) and iPhone 18 Pro simulator (iOS 27.2). The screenshots show the notification drawer on Android and Notification Center on iOS.*
+
+- **Android:** The plugin uses [`IMPORTANCE_DEFAULT`](#property-androidchannelimportance) by default. Notifications appear in the notification drawer without a heads-up banner under the default system settings. Use [`IMPORTANCE_HIGH`](#property-androidchannelimportance) on a separate channel for notifications that should be eligible for a heads-up banner.
+- **iOS:** [`iOSForeground`](#property-iosforeground) defaults to `true`, so the plugin requests a banner even while the app is open. When the app is in the background, iOS presents the notification according to the user's alert settings.
+
+On both platforms, the user's notification settings affect whether a banner appears.
 
 ## Contents
 
