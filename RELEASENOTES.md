@@ -1,6 +1,6 @@
 # Release Notes
 
-## 1.2.7-dev
+## 1.2.7
 
 **Fixes:**
 
@@ -9,6 +9,7 @@
 
 **Others:**
 
+- docs: align release notes with Cordova conventions [[36719ac](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/36719ac0f61f6389047f5f87907c682400192dd2)]
 - docs: add repository guidelines in AGENTS.md [[03398e3](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/03398e31d13be23ac50bd851db0c870491d41ca4)]
 - docs: rename CHANGELOG.md to RELEASENOTES.md [[f9e33cc](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/f9e33cc6e4ff57775086697e9ca35a1660782484)]
 - chore: prepare version 1.2.7-dev [[27b11cc](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/27b11ccefa54924c0e31b24c89d4caf83ce16b02)]
