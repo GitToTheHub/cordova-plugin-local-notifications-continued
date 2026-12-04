@@ -103,7 +103,7 @@ and error callback arguments with await and try/catch.
 Maintain `RELEASENOTES.md` in the Cordova release-note style illustrated by [cordova-plugin-inappbrowser/RELEASENOTES.md](https://github.com/apache/cordova-plugin-inappbrowser/blob/master/RELEASENOTES.md).
 
 - Put versions in reverse chronological order using level-two headings, for example `## 1.2.7-dev` during development and `## 1.2.7` for the release. Add unreleased changes under the current development version rather than creating an `Unreleased` section.
-- Within a version, group entries under `Breaking Changes:`, `Features:`, `Fixes:`, and `Others:`, in that order. Include only groups that contain entries.
+- Within a version, group entries under `**Breaking Changes:**`, `**Features:**`, `**Fixes:**`, and `**Others:**`, in that order. Write these labels in bold Markdown, matching the source of the Cordova example. Include only groups that contain entries.
 - Use a flat bullet list of concise English change descriptions, following Conventional Commit subjects with platform scopes where useful: `feat(android): ...`, `fix(ios): ...`, `docs: ...`, or `chore: ...`. Mark breaking changes with `!` where applicable.
 - State what changed in terms a plugin user or maintainer can understand. Keep the final entries aligned with the actual commits and merged PRs.
 - Link real PR numbers and commit hashes when available, following the Cordova example. Do not invent references or hashes for changes that have not been committed.

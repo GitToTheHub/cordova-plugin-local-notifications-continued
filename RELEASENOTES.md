@@ -1,41 +1,56 @@
-# ChangeLog
+# Release Notes
 
 ## 1.2.7-dev
 
-- fix: request immediate notifications without an artificial five-second delay, preserving the grace period for slightly overdue timestamps.
-- fix(ios): isolate local notifications from other notification delegates and complete presentation and response callbacks exactly once; preserve future one-off timestamps without calendar-second rounding.
-- fix: preserve the stored trigger when updating notification text.
-- fix(android): cancel the previous alarm when replacing a scheduled ID with an immediate notification.
-- fix(android): reject unknown channel importance names with a descriptive error instead of silently using the default.
-- docs: clarify scheduling completion, banner visibility, unique notification IDs, iOS delegate integration, and custom sound packaging.
+**Fixes:**
+
+- fix: deliver immediate notifications and preserve existing schedules ([#23](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/23)) [[bbe3f86](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/bbe3f869689f6e02b7376c6a1d34de0d2e4a3131)]
+- fix(android): validate notification channel importance names ([#22](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/22)) [[f7bc985](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/f7bc985f12a6f43ebde6911d5e8310119cb1905b)]
+
+**Others:**
+
+- docs: add repository guidelines in AGENTS.md [[03398e3](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/03398e31d13be23ac50bd851db0c870491d41ca4)]
+- docs: rename CHANGELOG.md to RELEASENOTES.md [[f9e33cc](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/f9e33cc6e4ff57775086697e9ca35a1660782484)]
+- chore: prepare version 1.2.7-dev [[27b11cc](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/27b11ccefa54924c0e31b24c89d4caf83ce16b02)]
 
 ## 1.2.6
 
-- fix(android): synchronize restored notification metadata with the plugin version from `package.json`; automate version updates and check consistency before packaging.
+**Fixes:**
+
+- fix(android): synchronize restored notification metadata with the plugin version and automate version consistency checks [[6585cb2](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/6585cb2c317e841f5a3567db8cfa66945f3ecce2)]
 
 ## 1.2.5
 
 **Features:**
 
-- feat: add the global `LocalNotifications` alias while retaining `cordova.plugins.notification.local` for existing applications.
-- feat: return Promises from asynchronous methods called without callbacks, preserving the existing callback API ([#18](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/18)).
-- feat(android): add `getChannel()` to read notification channel settings ([#10](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/10))
-- feat(android): add `channel.enabled` to check whether app, channel, or group settings block notifications ([#12](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/12))
-- feat(android): support notification channel groups ([#13](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/13))
+- feat: add the global `LocalNotifications` alias ([#19](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/19)) [[f68f4ce](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/f68f4ce8fe7e1da6dc21258cd96c0dcd656b300a)]
+- feat: support Promises alongside notification callbacks ([#18](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/18)) [[b2066a3](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/b2066a338012db57dda6a249a5a47d81b96d698b)]
+- feat(android): add `getChannel()` to read notification channel settings ([#10](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/10)) [[dffda41](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/dffda41ae32ca0139ee2dd60bc3fb5552ba871e2)]
+- feat(android): add `channel.enabled` to check app, channel, and group blocking ([#12](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/12)) [[2c424c9](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/2c424c9ba5f03cfde5983d68b7ae21e8a9c5bf34)]
+- feat(android): support notification channel groups ([#13](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/13)) [[f4de4d3](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/f4de4d395ada94c9c163f2fe722be23f4e1ecf80)]
 
 **Fixes:**
 
-- fix(android): restore notifications off the main thread and batch-remove expired final occurrences blocked by app, channel, or group settings ([#21](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/21)).
-- fix: report native failures through optional error callbacks while preserving legacy callback scope objects.
-- fix(ios): forward notification scheduling and authorization errors, wait for native scheduling completion, and emit scheduling events only for successful requests.
-- fix(android): reduce notification image memory usage while preserving crop quality ([#6](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/6), [#7](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/7), [#8](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/8))
+- fix(android): prevent restore ANRs by restoring notifications off the main thread and batch-removing expired blocked notifications ([#21](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/21)) [[ddb7407](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/ddb7407a717b5f3cb224117e64c6a036575aee65)]
+- fix: deliver native errors through compatible error callbacks ([#14](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/14)) [[615a686](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/615a6863836c774413fca0b680989e0fefde2559)]
+- fix(ios): forward authorization and scheduling errors, wait for scheduling completion, and emit events only for successful requests ([#14](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/14)) [[615a686](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/615a6863836c774413fca0b680989e0fefde2559)]
+- fix(android): reduce notification image memory usage while preserving crop quality ([#6](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/6), [#7](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/7), [#8](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/8)) [[38732ac](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/38732acfc543100073d4a977add86b3759fd1600), [229c359](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/229c359e59b14f7f7749f1fcb297493ece7c7463), [7b782fd](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/7b782fd74c658b645f12e955d759ec7275821646)] (fixes [katzer/cordova-plugin-local-notifications#2103](https://github.com/katzer/cordova-plugin-local-notifications/issues/2103))
 
 **Others:**
 
-- refactor(android): separate channel operations and rename the notification request model to avoid confusion with Android framework classes ([#15](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/15)).
-- chore: prepare version 1.2.5-dev and group pending fixes ([#11](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/11))
-- docs: remove unnecessary callback scope from examples ([#9](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/9))
-- docs: consolidate notification image fixes in changelog ([#16](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/16))
+- chore: release version 1.2.5 [[f94ca0d](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/f94ca0d5e8aba7d3386d4a6e0f762b34f9ce515e)]
+- docs: complete Promise API reference and improve screenshots [[17918e9](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/17918e928aca274cd49f04d0d429ffe3d78aa7a1)]
+- refactor(android): clarify notification restoration flow [[ad684d9](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/ad684d9e22ac941b8e2d5a04e19f931e793552ec)]
+- docs: clarify examples and support dark mode icons ([#20](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/20)) [[a9761cf](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/a9761cf5967e8d08d032f6b0eba7c0f66467fdd7)]
+- docs: clarify channel existence and notification permission checks [[c05319a](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/c05319ad45d780d96e3ec34e3db1f0f75805a4c7)]
+- docs: simplify await examples and clarify async context [[51cc893](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/51cc893655bd9c71bf1e36361b8b2f1709d93703)]
+- docs: document async await compatibility requirements [[08fc127](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/08fc127ba4e2114abb203b31bd0644080eeb7d79)]
+- refactor(android): separate channel operations and clarify request model ([#15](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/15)) [[2923c85](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/2923c85a391264d9193b09bb6f494c0694de3e81)]
+- docs: simplify custom sound example and clarify channel recreation [[952ded5](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/952ded5414c53e7a8b0e2ddc406c6d105fefbee3)]
+- docs: clarify notification setup and update dev release notes ([#17](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/17)) [[caed663](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/caed663e3e86992cac0b3c9b05b1397a4240938e)]
+- docs: consolidate notification image fixes in changelog ([#16](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/16)) [[da6fcf0](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/da6fcf0ab92b7ebb2fdd86d14b1f84a338026b64)]
+- chore: prepare version 1.2.5-dev and group pending fixes ([#11](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/11)) [[a0d0608](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/a0d060898b93e32d7fa78759f0b8463b746b9e23)]
+- docs: remove unnecessary callback scope from examples ([#9](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/9)) [[a6c1f01](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/commit/a6c1f01fe9b4d8d777baa0956c1e77097806d674)]
 
 ## Version 1.2.4
 
