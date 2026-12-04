@@ -7,6 +7,7 @@
 <a href="https://opensource.org/licenses/Apache-2.0">
     <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License" />
 </a>
+[![Buy me AI tokens](https://buymeatokens.com/api/badge/gittothehub?style=flat)](https://buymeatokens.com/gittothehub?ref=badge)
 
 > [!NOTE]
 > Since plugin version 1.2.4 (28th August 2026) this plugin will be continued to be maintained here. The original plugin [cordova-plugin-local-notifications](https://github.com/katzer/cordova-plugin-local-notifications) will not be maintained anymore.
