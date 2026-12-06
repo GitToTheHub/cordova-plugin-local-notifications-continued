@@ -7,7 +7,6 @@
 <a href="https://opensource.org/licenses/Apache-2.0">
     <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License" />
 </a>
-[![Buy me AI tokens](https://buymeatokens.com/api/badge/gittothehub?style=flat)](https://buymeatokens.com/gittothehub?ref=badge)
 
 > [!NOTE]
 > Since plugin version 1.2.4 (28th August 2026) this plugin will be continued to be maintained here. The original plugin [cordova-plugin-local-notifications](https://github.com/katzer/cordova-plugin-local-notifications) will not be maintained anymore.
@@ -32,6 +31,14 @@ Notifications can display text, play a sound, update a badge, and offer action b
 - **iOS:** [`iOSForeground`](#property-iosforeground) defaults to `true`, so the plugin requests a banner even while the app is open. When the app is in the background, iOS presents the notification according to the user's alert settings.
 
 On both platforms, the user's notification settings affect whether a banner appears.
+
+## Sponsoring
+
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/GitToTheHub)
+[![Buy me AI tokens](https://img.shields.io/badge/Buy%20me-AI%20tokens-6D28D9)](https://buymeatokens.com/gittothehub?ref=badge)
+[![Support with PayPal](https://img.shields.io/badge/Support%20with-PayPal-003087?logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=PNQVNP98L47XW)
+
+If this plugin is useful to you, you can support its maintenance and development.
 
 ## Contents
 

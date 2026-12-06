@@ -52,7 +52,11 @@
       "url": "https://manuelbeck.software"
     }
   ],
-  "funding": "https://github.com/sponsors/GitToTheHub",
+  "funding": [
+    "https://github.com/sponsors/GitToTheHub",
+    "https://buymeatokens.com/gittothehub",
+    "https://www.paypal.com/donate/?hosted_button_id=PNQVNP98L47XW"
+  ],
   "license": "Apache 2.0",
   "bugs": {
     "url": "https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/issues"
