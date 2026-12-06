@@ -47,7 +47,7 @@ exports._commonOptions = {
     trigger: null,
     meta: {
         plugin:  'cordova-plugin-local-notifications-continued',
-        version: '1.2.8-dev' // Current plugin version
+        version: '2.0.0-dev' // Current plugin version
     }
 }
 

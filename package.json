@@ -1,6 +1,6 @@
 {
   "name": "cordova-plugin-local-notifications-continued",
-  "version": "1.2.8-dev",
+  "version": "2.0.0-dev",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "version": "node scripts/sync-version.js",
