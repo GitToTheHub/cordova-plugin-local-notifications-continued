@@ -53,7 +53,7 @@ static void invoke(NSString*method,NSArray*args){
 }
 static NSDictionary*options(int i){return @{ @"id":@(i),@"title":@"Probe",@"text":@"Test",@"sound":@"default",@"trigger":@{@"type":@"calendar",@"at":@([[NSDate date] timeIntervalSince1970]*1000+3600000)}};}
 __attribute__((constructor))static void startProbe(void){dispatch_after(dispatch_time(DISPATCH_TIME_NOW,3*NSEC_PER_SEC),dispatch_get_main_queue(),^{
- plugin=[NSClassFromString(@"APPLocalNotification") new];center=[ProbeCenter new];delegate=[ProbeDelegate new];[plugin setValue:center forKey:@"center"];[plugin setValue:delegate forKey:@"commandDelegate"];
+ plugin=[NSClassFromString(@"CDVLocalNotifications") new];center=[ProbeCenter new];delegate=[ProbeDelegate new];[plugin setValue:center forKey:@"center"];[plugin setValue:delegate forKey:@"commandDelegate"];
  delegate.result=^(CDVPluginResult*r){
   BOOL expectError=(stage==1||stage==3);BOOL ok=r.status.intValue==(expectError?CDVCommandStatus_ERROR:CDVCommandStatus_OK);
   if(stage==0)ok=ok&&center.count==2;

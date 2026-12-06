@@ -19,11 +19,11 @@
  * limitations under the License.
  */
 
-#import "APPNotificationCategory.h"
+#import "CDVLocalNotificationCategory.h"
 
 @import UserNotifications;
 
-@implementation APPNotificationCategory : NSObject
+@implementation CDVLocalNotificationCategory : NSObject
 
 #pragma mark -
 #pragma mark Public

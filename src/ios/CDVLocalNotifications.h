@@ -23,7 +23,7 @@
 
 @import UserNotifications;
 
-@interface APPLocalNotification : CDVPlugin <UNUserNotificationCenterDelegate>
+@interface CDVLocalNotifications : CDVPlugin <UNUserNotificationCenterDelegate>
 
 - (void) launch:(CDVInvokedUrlCommand*)command;
 - (void) ready:(CDVInvokedUrlCommand*)command;
