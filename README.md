@@ -49,7 +49,7 @@ If this plugin is useful to you, you can support its maintenance and development
 - [Android behavior](#android-specials), [channels](#android-channels), and [exact alarms](#android-schedule-exact-alarms)
 - [Actions](#actions), [triggers](#triggers), and [events](#events)
 - [Troubleshooting](#troubleshooting)
-- [Methods](#methods)
+- [Methods](#methods) and [Notification Records](#notification-records)
 - [Property reference](#properties-1): [common](#common-properties), [Android](#android-properties), and [iOS](#ios-properties)
 - [Upgrade notes](#upgrade-notice) and [renamed properties](#changed-properties)
 
@@ -301,6 +301,8 @@ async function oneNotificationWithPlatformSpecificOptionsExample() {
 oneNotificationWithPlatformSpecificOptionsExample();
 ```
 
+See [Notification Records](#notification-records) for the value returned by `getScheduled()` after running this example.
+
 > [!NOTE]
 > Object spread in `{ ...options }` requires Android WebView 60 or newer and iOS 11.3 or newer, matching the minimum versions listed in [Supported Platforms](#supported-platforms). Android 7 devices with an older, non-updated WebView may not understand this syntax; use `Object.assign()` instead if your application needs to support them. The plugin uses `Object.assign()` internally in some places for this compatibility reason. Rest parameters such as `function (event, ...args) {}` are a different JavaScript feature with earlier support; their presence in the plugin does not imply support for object spread. See [MDN: Spread Syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax#browser_compatibility).
 
@@ -460,6 +462,8 @@ Future notifications and recurring requests with remaining occurrences are retai
 
 #### App Update
 Android removes all alarms when the app is updated. The plugin reschedules all alarms by a [BroadcastReceiver](https://developer.android.com/develop/background-work/background-tasks/broadcasts) listening to [ACTION_MY_PACKAGE_REPLACED](https://developer.android.com/reference/android/content/Intent#ACTION_MY_PACKAGE_REPLACED).
+
+See [Notification Records](#notification-records) for how app updates affect `meta.version`.
 
 #### Device Reboot
 
@@ -1486,6 +1490,8 @@ Read notification options. A numeric ID returns a single options object; an arra
 
 A missing single ID returns no options object (Android: no result value; iOS: `null`). Check the result before reading its properties. Native failures reject the Promise.
 
+See the JSON example in [Notification Records](#notification-records).
+
 ```js
 async function getExample() {
     try {
@@ -1509,6 +1515,8 @@ Read all pending and displayed notifications as an array of saved options object
 
 Native failures reject the Promise.
 
+See the JSON example in [Notification Records](#notification-records).
+
 ```js
 async function getAllExample() {
     try {
@@ -1530,6 +1538,8 @@ Read pending notifications as an array of saved options objects. Returns an empt
 
 Native failures reject the Promise.
 
+See the JSON example in [Notification Records](#notification-records).
+
 ```js
 async function getScheduledExample() {
     try {
@@ -1550,6 +1560,8 @@ getScheduledExample();
 Read currently displayed notifications as an array of saved options objects. Returns an empty array when none match. These are plugin notification records, not arbitrary notifications posted by other apps.
 
 Native failures reject the Promise.
+
+See the JSON example in [Notification Records](#notification-records).
 
 ```js
 async function getTriggeredExample() {
@@ -1846,6 +1858,8 @@ Schedule one notification object or an array of notification objects. See [Quick
 `schedule(options, args)`. The `args` object is optional. A missing channel is created automatically using the supplied channel properties or the default channel settings.
 
 The Promise resolves with the permission status after native scheduling completes. A `true` result means app-level permission is granted. It can also be returned when all requested timestamps were skipped as expired. A `false` result means app-level notification permission was denied. Native errors and invalid option values reject the Promise. On Android, unknown string values for [`androidChannelImportance`](#property-androidchannelimportance) reject with `TypeError` before a native request is sent. For immediate delivery and past timestamps, see [Triggers](#triggers).
+
+See [Notification Records](#notification-records) for an example of the saved options returned by query methods.
 
 ### canScheduleExactAlarms
 <img src="images/android-icon.svg" width="16" alt="Android"> Android only
@@ -2258,6 +2272,35 @@ LocalNotifications.setDefaults({
     title: "My default Title"
 });
 ```
+
+## Notification Records
+
+Methods such as [`getAll()`](#getall), [`getScheduled()`](#getscheduled), and [`getTriggered()`](#gettriggered) return arrays of notification records. [`get(id)`](#get) returns a single record when the ID is found.
+
+After running [One Notification With Platform-Specific Options](#one-notification-with-platform-specific-options), `await LocalNotifications.getScheduled()` returns the following array if that reminder is the only one pending. This excerpt shows fields shared by both platforms:
+
+```json
+[
+    {
+        "id": 15,
+        "title": "Appointment reminder",
+        "text": "Your appointment starts in 30 minutes.",
+        "trigger": { "in": 30, "unit": "minute", "type": "calendar" },
+        "sound": "default",
+        "launch": true,
+        "badgeNumber": 1,
+        "data": "{\"appointmentId\":\"appointment-42\"}",
+        "meta": {
+            "plugin": "cordova-plugin-local-notifications-continued",
+            "version": "1.2.7"
+        }
+    }
+]
+```
+
+The returned object also includes the options and defaults for the platform that ran the example. For instance, `androidChannelId` is `"appointment_reminders"` on Android and `iOSForeground` is `true` on iOS. The query returns `data` as a JSON string. Use `JSON.parse()` to read the original object.
+
+The JavaScript implementation of [`schedule()`](#schedule) adds `meta.plugin` and `meta.version` as default options. Android updates `meta.version` when it loads a saved record, including during restoration after an [app update](#app-update). On iOS, an existing request keeps its stored version, for example `"1.2.4"`, after an app update. Scheduling it again with the updated plugin writes the new version. Treat this field as notification metadata. To check the installed version, use your app's plugin configuration or build information.
 
 <a id="properties-1"></a>
 ## Property Reference
