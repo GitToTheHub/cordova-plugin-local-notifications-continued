@@ -1324,49 +1324,52 @@ Native scheduling failures reject the Promise. A batch stops at its first failed
 
 In the table, **pending** means scheduled for future delivery; **delivered** means already posted by the system. `x` indicates platform support and `—` means the method is platform-specific.
 
-| Method | Android | iOS | Description |
-| :----- | :------ | :-- | :---------- |
-| [addActions](#addactions) | x | x | Register a reusable action group. See [Actions](#actions). |
-| [cancel](#cancel) | x | x | Remove notifications and cancel their pending delivery. Accepts an ID or array of IDs. |
-| [cancelAll](#cancelall) | x | x | Remove all notifications and cancel all pending delivery. |
-| [canScheduleExactAlarms](#canscheduleexactalarms) | x | — | Check whether exact alarms are permitted. |
-| [clear](#clear) | x | x | Dismiss delivered notifications without canceling pending delivery. Accepts an ID or array of IDs. |
-| [clearAll](#clearall) | x | x | Dismiss all delivered notifications without canceling pending delivery. |
-| [createChannel](#createchannel) | x | — | Create an Android notification channel. |
-| [createChannelGroup](#createchannelgroup) | x | — | Create or update an Android notification channel group. |
-| [getChannelGroup](#getchannelgroup) | x | — | Read a channel group and its channel IDs. |
-| [deleteChannelGroup](#deletechannelgroup) | x | — | Delete a group and all of its channels. |
-| [getChannel](#getchannel) | x | — | Read current Android channel settings without creating or changing the channel. |
-| [deleteChannel](#deletechannel) | x | — | Delete an Android channel by ID. |
-| [fireEvent](#fireevent) | x | x | Invoke JavaScript event listeners synchronously; does not post a notification. |
-| [getKey](#getkey) | x | x | Find the first matching key in a JavaScript object; utility method. |
-| [fireQueuedEvents](#firequeuedevents) | x | x | Deliver queued events after listeners are registered. Normally called automatically; see [Launch Details](#launch-details). |
-| [get](#get) | x | x | Retrieve one notification by ID, or an array of notifications by an array of IDs. |
-| [getAll](#getall) | x | x | Retrieve all pending and delivered notifications. |
-| [getDefaults](#getdefaults) | x | x | Return current property defaults synchronously. |
-| [getIds](#getids) | x | x | Retrieve the IDs of all pending and delivered notifications. |
-| [getScheduled](#getscheduled) | x | x | Retrieve pending notifications. |
-| [getScheduledIds](#getscheduledids) | x | x | Retrieve the IDs of pending notifications. |
-| [getTriggered](#gettriggered) | x | x | Retrieve delivered notifications. |
-| [getTriggeredIds](#gettriggeredids) | x | x | Retrieve the IDs of delivered notifications. |
-| [getType](#gettype) | x | x | Retrieve the state of an ID: `scheduled`, `triggered`, or `unknown`. |
-| [getUnusedAppRestrictionsStatus](#getunusedapprestrictionsstatus) | x | — | Retrieve the Android unused-app restrictions status. |
-| [hasActions](#hasactions) | x | x | Check whether an action group is registered. |
-| [hasPermission](#haspermission) | x | x | Check notification permission without requesting it. |
-| [iOSClearBadge](#iosclearbadge) | — | x | Clear the app icon badge. |
-| [isPresent](#ispresent) | x | x | Check whether an ID belongs to a pending or delivered notification. |
-| [isScheduled](#isscheduled) | x | x | Check whether an ID belongs to a pending notification. |
-| [isTriggered](#istriggered) | x | x | Check whether an ID belongs to a delivered notification. |
-| [on](#on) | x | x | Register a listener for an [event](#events). |
-| [openAlarmSettings](#openalarmsettings) | x | — | Open the exact alarm settings on Android 12 and newer. |
-| [openManageUnusedAppRestrictions](#openmanageunusedapprestrictions) | x | — | Open the unused-app restriction settings. |
-| [openNotificationSettings](#opennotificationsettings) | x | x | Open notification settings on Android 8 and newer, or app settings on iOS. |
-| [removeActions](#removeactions) | x | x | Remove a registered action group by ID. |
-| [requestPermission](#requestpermission) | x | x | Request notification permission and return the current grant status. |
-| [schedule](#schedule) | x | x | Schedule one notification object or an array of notification objects. |
-| [setDefaults](#setdefaults) | x | x | Change property defaults synchronously for subsequent calls. |
-| [un](#un) | x | x | Unregister an [event](#events) listener. |
-| [update](#update) | x | x | Update existing notifications by ID. Accepts an object or array of objects. |
+The return type column shows the value you receive after `await`. `void` means the operation completes without a result value. Methods marked **synchronous** return their value directly.
+
+| Method | Android | iOS | Return type | Description |
+| :----- | :------ | :-- | :---------- | :---------- |
+| [addActions](#addactions) | x | x | `void` | Register a reusable action group. See [Actions](#actions). |
+| [cancel](#cancel) | x | x | `void` | Remove notifications and cancel their pending delivery. Accepts an ID or array of IDs. |
+| [cancelAll](#cancelall) | x | x | `void` | Remove all notifications and cancel all pending delivery. |
+| [canScheduleExactAlarms](#canscheduleexactalarms) | x | — | `boolean` | Check whether exact alarms are permitted. |
+| [clear](#clear) | x | x | `void` | Dismiss delivered notifications without canceling pending delivery. Accepts an ID or array of IDs. |
+| [clearAll](#clearall) | x | x | `void` | Dismiss all delivered notifications without canceling pending delivery. |
+| [createChannel](#createchannel) | x | — | `void` | Create an Android notification channel. |
+| [createChannelGroup](#createchannelgroup) | x | — | `boolean` | Create or update an Android notification channel group. |
+| [getChannelGroup](#getchannelgroup) | x | — | `object` or `null` | Read a channel group and its channel IDs. |
+| [deleteChannelGroup](#deletechannelgroup) | x | — | `boolean` | Delete a group and all of its channels. |
+| [getChannel](#getchannel) | x | — | `object` or `null` | Read current Android channel settings without creating or changing the channel. |
+| [deleteChannel](#deletechannel) | x | — | `void` | Delete an Android channel by ID. |
+| [fireEvent](#fireevent) | x | x | `undefined` (synchronous) | Invoke JavaScript event listeners synchronously; does not post a notification. |
+| [getKey](#getkey) | x | x | `string` or `undefined` (synchronous) | Find the first matching key in a JavaScript object; utility method. |
+| [fireQueuedEvents](#firequeuedevents) | x | x | `undefined` (synchronous) | Deliver queued events after listeners are registered. Normally called automatically; see [Launch Details](#launch-details). |
+| [get](#get) | x | x | `get(id)` resolves to an `object`, `undefined` (Android) or `null` (iOS). `get(ids)` and `get()` resolve to `object[]`. | Retrieve one notification by ID, or an array of notifications by an array of IDs. |
+| [getAll](#getall) | x | x | `object[]` | Retrieve all pending and delivered notifications. |
+| [getDefaults](#getdefaults) | x | x | `object` (synchronous) | Return current property defaults synchronously. |
+| [getIds](#getids) | x | x | `number[]` | Retrieve the IDs of all pending and delivered notifications. |
+| [getScheduled](#getscheduled) | x | x | `object[]` | Retrieve pending notifications. |
+| [getScheduledIds](#getscheduledids) | x | x | `number[]` | Retrieve the IDs of pending notifications. |
+| [getTriggered](#gettriggered) | x | x | `object[]` | Retrieve delivered notifications. |
+| [getTriggeredIds](#gettriggeredids) | x | x | `number[]` | Retrieve the IDs of delivered notifications. |
+| [getType](#gettype) | x | x | `string` | Retrieve the state of an ID: `scheduled`, `triggered`, or `unknown`. |
+| [getUnusedAppRestrictionsStatus](#getunusedapprestrictionsstatus) | x | — | `number` | Retrieve the Android unused-app restrictions status. |
+| [hasActions](#hasactions) | x | x | `boolean` | Check whether an action group is registered. |
+| [hasPermission](#haspermission) | x | x | `boolean` | Check notification permission without requesting it. |
+| [hasType](#hastype) | x | x | `boolean` | Check whether a notification matches the requested state. |
+| [iOSClearBadge](#iosclearbadge) | — | x | `void` | Clear the app icon badge. |
+| [isPresent](#ispresent) | x | x | `boolean` | Check whether an ID belongs to a pending or delivered notification. |
+| [isScheduled](#isscheduled) | x | x | `boolean` | Check whether an ID belongs to a pending notification. |
+| [isTriggered](#istriggered) | x | x | `boolean` | Check whether an ID belongs to a delivered notification. |
+| [on](#on) | x | x | `undefined` (synchronous) | Register a listener for an [event](#events). |
+| [openAlarmSettings](#openalarmsettings) | x | — | `void` | Open the exact alarm settings on Android 12 and newer. |
+| [openManageUnusedAppRestrictions](#openmanageunusedapprestrictions) | x | — | `number` (Android activity result code) | Open the unused-app restriction settings. |
+| [openNotificationSettings](#opennotificationsettings) | x | x | `void` | Open notification settings on Android 8 and newer, or app settings on iOS. |
+| [removeActions](#removeactions) | x | x | `void` | Remove a registered action group by ID. |
+| [requestPermission](#requestpermission) | x | x | `boolean` | Request notification permission and return the current grant status. |
+| [schedule](#schedule) | x | x | `boolean` | Schedule one notification object or an array of notification objects. |
+| [setDefaults](#setdefaults) | x | x | `undefined` (synchronous) | Change property defaults synchronously for subsequent calls. |
+| [un](#un) | x | x | `undefined` (synchronous) | Unregister an [event](#events) listener. |
+| [update](#update) | x | x | `boolean` | Update existing notifications by ID. Accepts an object or array of objects. |
 
 ### update
 
@@ -2088,17 +2091,11 @@ Sample:
 ```js
 async function getUnusedAppRestrictionsStatusExample() {
     try {
-        await LocalNotifications.getUnusedAppRestrictionsStatus(
-            (status) => {
-                // Shortcode for getting possibile status codes for status
-                const statusCodes = LocalNotifications.androidUnusedAppRestrictionsStatusCodes;
-
-                // app hibernation is active on Android 12 and later
-                if (status == statusCodes.API_31) {
-
-                }
-            }
-        );
+        const status = await LocalNotifications.getUnusedAppRestrictionsStatus();
+        const statusCodes = LocalNotifications.androidUnusedAppRestrictionsStatusCodes;
+        if (status === statusCodes.API_31) {
+            console.log('App hibernation is enabled.');
+        }
     } catch (error) {
         console.error(error);
     }
