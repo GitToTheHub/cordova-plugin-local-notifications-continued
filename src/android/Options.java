@@ -19,7 +19,7 @@
  * Please see the License for the specific language governing rights and
  * limitations under the License.
  */
-package de.appplant.cordova.plugin.localnotification;
+package org.apache.cordova.plugin.localnotifications;
 
 import android.app.AlarmManager;
 import android.content.Context;
@@ -44,10 +44,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import de.appplant.cordova.plugin.localnotification.OptionsTrigger;
-import de.appplant.cordova.plugin.localnotification.action.Action;
-import de.appplant.cordova.plugin.localnotification.action.ActionGroup;
-import de.appplant.cordova.plugin.localnotification.util.AssetUtil;
+import org.apache.cordova.plugin.localnotifications.OptionsTrigger;
+import org.apache.cordova.plugin.localnotifications.action.Action;
+import org.apache.cordova.plugin.localnotifications.action.ActionGroup;
+import org.apache.cordova.plugin.localnotifications.util.AssetUtil;
 
 /**
  * Wrapper around the JSON object passed through JS which contains all

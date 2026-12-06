@@ -21,7 +21,7 @@
  * @APPPLANT_LICENSE_HEADER_END@
  */
 
-package de.appplant.cordova.plugin.localnotification.receiver;
+package org.apache.cordova.plugin.localnotifications.receiver;
 
 import android.app.AlarmManager;
 import android.content.BroadcastReceiver;
@@ -42,9 +42,9 @@ import androidx.core.app.NotificationManagerCompat;
 import org.json.JSONObject;
 import org.json.JSONException;
 
-import de.appplant.cordova.plugin.localnotification.Manager;
-import de.appplant.cordova.plugin.localnotification.LocalNotificationChannels;
-import de.appplant.cordova.plugin.localnotification.LocalNotificationRequest;
+import org.apache.cordova.plugin.localnotifications.Manager;
+import org.apache.cordova.plugin.localnotifications.LocalNotificationChannels;
+import org.apache.cordova.plugin.localnotifications.LocalNotificationRequest;
 
 /**
  * This class is triggered, when the system has cleared the alarms and notifications,

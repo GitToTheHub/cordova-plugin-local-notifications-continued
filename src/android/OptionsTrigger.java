@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification;
+package org.apache.cordova.plugin.localnotifications;
 
 import org.json.JSONObject;
 

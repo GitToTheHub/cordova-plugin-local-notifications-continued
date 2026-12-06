@@ -20,7 +20,7 @@
  * limitations under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification.action;
+package org.apache.cordova.plugin.localnotifications.action;
 
 import android.content.Context;
 import android.content.Intent;
@@ -33,9 +33,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONException;
 
-import de.appplant.cordova.plugin.localnotification.LocalNotification;
-import de.appplant.cordova.plugin.localnotification.LocalNotificationRequest;
-import de.appplant.cordova.plugin.localnotification.util.AssetUtil;
+import org.apache.cordova.plugin.localnotifications.LocalNotification;
+import org.apache.cordova.plugin.localnotifications.LocalNotificationRequest;
+import org.apache.cordova.plugin.localnotifications.util.AssetUtil;
 
 /**
  * Holds the icon and title components that would be used in a

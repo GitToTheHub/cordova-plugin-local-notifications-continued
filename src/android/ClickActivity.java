@@ -20,15 +20,15 @@
  * limitations under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification;
+package org.apache.cordova.plugin.localnotifications;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 
-import de.appplant.cordova.plugin.localnotification.LocalNotificationRequest;
-import de.appplant.cordova.plugin.localnotification.action.Action;
+import org.apache.cordova.plugin.localnotifications.LocalNotificationRequest;
+import org.apache.cordova.plugin.localnotifications.action.Action;
 
 /**
  * Handle a notification or action click.

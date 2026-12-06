@@ -4,6 +4,12 @@
 
 This is an independent Cordova plugin, not an official Apache Software Foundation project. The project nevertheless follows the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html) for transparent use of generative tools. These repository rules make the attribution described below mandatory for AI-assisted contributions. They do not imply ASF affiliation or introduce ASF contributor agreements.
 
+## Cordova Plugin Development
+
+Follow the [Cordova plugin development guide](https://cordova.apache.org/docs/en/latest/guide/hybrid/plugins/index.html), the [Android plugin guide](https://cordova.apache.org/docs/en/latest/guide/platforms/android/plugin.html), and the [iOS plugin guide](https://cordova.apache.org/docs/en/latest/guide/platforms/ios/plugin.html). Use these guides as the source for Cordova requirements and conventions.
+
+This plugin uses `org.apache.cordova.plugin.localnotifications` as its Android Java package.
+
 ## Commit Messages
 
 Use English commit messages following the modern Conventional Commit style seen in Cordova's [iOS release notes](https://github.com/apache/cordova-ios/blob/master/RELEASENOTES.md), [Common release notes](https://github.com/apache/cordova-common/blob/master/RELEASENOTES.md), and [InAppBrowser release notes](https://github.com/apache/cordova-plugin-inappbrowser/blob/master/RELEASENOTES.md). The [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) defines the syntax. The rules below define the commit convention for this repository.
