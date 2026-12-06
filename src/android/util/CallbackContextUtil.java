@@ -20,10 +20,10 @@
  * limitations under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification.util;
+package org.apache.cordova.plugin.localnotifications.util;
 
 import android.util.Log;
-import de.appplant.cordova.plugin.localnotification.Manager;
+import org.apache.cordova.plugin.localnotifications.Manager;
 
 import java.util.HashMap;
 

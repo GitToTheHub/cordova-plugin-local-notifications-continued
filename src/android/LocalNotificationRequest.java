@@ -20,7 +20,7 @@
  * limitations under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification;
+package org.apache.cordova.plugin.localnotifications;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -54,15 +54,15 @@ import java.util.Set;
 import static android.app.PendingIntent.FLAG_CANCEL_CURRENT;
 import static android.os.Build.VERSION.SDK_INT;
 
-import de.appplant.cordova.plugin.localnotification.action.Action;
-import de.appplant.cordova.plugin.localnotification.action.ActionGroup;
-import de.appplant.cordova.plugin.localnotification.receiver.ClearReceiver;
-import de.appplant.cordova.plugin.localnotification.receiver.TriggerReceiver;
-import de.appplant.cordova.plugin.localnotification.trigger.TriggerHandler;
-import de.appplant.cordova.plugin.localnotification.trigger.TriggerHandlerAt;
-import de.appplant.cordova.plugin.localnotification.trigger.TriggerHandlerIn;
-import de.appplant.cordova.plugin.localnotification.trigger.TriggerHandlerEvery;
-import de.appplant.cordova.plugin.localnotification.util.AssetUtil;
+import org.apache.cordova.plugin.localnotifications.action.Action;
+import org.apache.cordova.plugin.localnotifications.action.ActionGroup;
+import org.apache.cordova.plugin.localnotifications.receiver.ClearReceiver;
+import org.apache.cordova.plugin.localnotifications.receiver.TriggerReceiver;
+import org.apache.cordova.plugin.localnotifications.trigger.TriggerHandler;
+import org.apache.cordova.plugin.localnotifications.trigger.TriggerHandlerAt;
+import org.apache.cordova.plugin.localnotifications.trigger.TriggerHandlerIn;
+import org.apache.cordova.plugin.localnotifications.trigger.TriggerHandlerEvery;
+import org.apache.cordova.plugin.localnotifications.util.AssetUtil;
 
 /**
  * A local notification request with its options, trigger, and stored lifecycle state.

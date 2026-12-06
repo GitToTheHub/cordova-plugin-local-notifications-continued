@@ -22,7 +22,7 @@
 
 // codebeat:disable[TOO_MANY_FUNCTIONS]
 
-package de.appplant.cordova.plugin.localnotification;
+package org.apache.cordova.plugin.localnotifications;
 
 import android.annotation.SuppressLint;
 import android.app.AlarmManager;
@@ -46,8 +46,8 @@ import java.util.Set;
 
 import static android.os.Build.VERSION.SDK_INT;
 import static android.os.Build.VERSION_CODES.S;
-import static de.appplant.cordova.plugin.localnotification.LocalNotificationRequest.Type.TRIGGERED;
-import de.appplant.cordova.plugin.localnotification.util.AssetUtil;
+import static org.apache.cordova.plugin.localnotifications.LocalNotificationRequest.Type.TRIGGERED;
+import org.apache.cordova.plugin.localnotifications.util.AssetUtil;
 
 /**
  * Central way to access all or single local notifications set by specific

@@ -20,7 +20,7 @@
  * limitations under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification.action;
+package org.apache.cordova.plugin.localnotifications.action;
 
 import android.content.Context;
 import android.util.Log;
@@ -31,7 +31,7 @@ import org.json.JSONException;
 import java.util.ArrayList;
 import java.util.List;
 
-import de.appplant.cordova.plugin.localnotification.Manager;
+import org.apache.cordova.plugin.localnotifications.Manager;
 
 public class ActionGroup {
 

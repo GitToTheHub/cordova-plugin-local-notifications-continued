@@ -22,7 +22,7 @@
 
 // codebeat:disable[TOO_MANY_FUNCTIONS]
 
-package de.appplant.cordova.plugin.localnotification;
+package org.apache.cordova.plugin.localnotifications;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -59,17 +59,17 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import de.appplant.cordova.plugin.localnotification.Manager;
-import de.appplant.cordova.plugin.localnotification.LocalNotificationRequest;
-import de.appplant.cordova.plugin.localnotification.Options;
-import de.appplant.cordova.plugin.localnotification.action.ActionGroup;
-import de.appplant.cordova.plugin.localnotification.util.AssetUtil;
-import de.appplant.cordova.plugin.localnotification.util.CallbackContextUtil;
+import org.apache.cordova.plugin.localnotifications.Manager;
+import org.apache.cordova.plugin.localnotifications.LocalNotificationRequest;
+import org.apache.cordova.plugin.localnotifications.Options;
+import org.apache.cordova.plugin.localnotifications.action.ActionGroup;
+import org.apache.cordova.plugin.localnotifications.util.AssetUtil;
+import org.apache.cordova.plugin.localnotifications.util.CallbackContextUtil;
 
 import com.google.common.util.concurrent.ListenableFuture;
 
-import static de.appplant.cordova.plugin.localnotification.LocalNotificationRequest.Type.SCHEDULED;
-import static de.appplant.cordova.plugin.localnotification.LocalNotificationRequest.Type.TRIGGERED;
+import static org.apache.cordova.plugin.localnotifications.LocalNotificationRequest.Type.SCHEDULED;
+import static org.apache.cordova.plugin.localnotifications.LocalNotificationRequest.Type.TRIGGERED;
 
 /**
  * This plugin utilizes the Android AlarmManager in combination with local

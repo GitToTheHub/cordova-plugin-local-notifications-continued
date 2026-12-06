@@ -87,18 +87,15 @@
         -->
         <config-file target="config.xml" parent="/*">
             <preference name="GradlePluginKotlinEnabled" value="true" />
+            <feature name="LocalNotification">
+                <param name="android-package" value="org.apache.cordova.plugin.localnotifications.LocalNotification"/>
+            </feature>
         </config-file>
 
         <framework src="src/android/build/localnotification.gradle" custom="true" type="gradleReference"/>
 
         <preference name="ANDROIDX_CORE_VERSION" default="1.12.0"/>
         <framework src="androidx.core:core:$ANDROIDX_CORE_VERSION" />
-
-        <config-file target="res/xml/config.xml" parent="/*">
-            <feature name="LocalNotification">
-                <param name="android-package" value="de.appplant.cordova.plugin.localnotification.LocalNotification"/>
-            </feature>
-        </config-file>
 
         <config-file target="AndroidManifest.xml" parent="/manifest/application">
 
@@ -115,7 +112,7 @@
               android:grantUriPermissions="true": Grant temporary access to files
             -->
             <provider
-                android:name="de.appplant.cordova.plugin.localnotification.util.PluginFileProvider"
+                android:name="org.apache.cordova.plugin.localnotifications.util.PluginFileProvider"
                 android:authorities="${applicationId}.localnotifications.provider"
                 android:exported="false"
                 android:grantUriPermissions="true">
@@ -136,23 +133,23 @@
                 the user can't accidentally navigate back to it.
             -->
             <activity
-                android:name="de.appplant.cordova.plugin.localnotification.ClickActivity"
+                android:name="org.apache.cordova.plugin.localnotifications.ClickActivity"
                 android:launchMode="singleTask"
                 android:taskAffinity=""
                 android:excludeFromRecents="true" />
             
             <!-- A notification will be triggered/shown -->
             <receiver
-                android:name="de.appplant.cordova.plugin.localnotification.receiver.TriggerReceiver"
+                android:name="org.apache.cordova.plugin.localnotifications.receiver.TriggerReceiver"
                 android:exported="false" />
 
             <!-- Notification cleared by the user -->
             <receiver
-                android:name="de.appplant.cordova.plugin.localnotification.receiver.ClearReceiver"
+                android:name="org.apache.cordova.plugin.localnotifications.receiver.ClearReceiver"
                 android:exported="false" />
 
             <receiver
-                android:name="de.appplant.cordova.plugin.localnotification.receiver.RestoreReceiver"
+                android:name="org.apache.cordova.plugin.localnotifications.receiver.RestoreReceiver"
                 android:exported="false" >
                 <intent-filter>
                     <!--
@@ -193,79 +190,79 @@
 
         <source-file
             src="src/android/LocalNotification.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications" />
 
         <source-file
             src="src/android/ClickActivity.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications" />
 
         <source-file
             src="src/android/receiver/ClearReceiver.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/receiver" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/receiver" />
 
         <source-file
             src="src/android/receiver/RestoreReceiver.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/receiver" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/receiver" />
 
         <source-file
             src="src/android/receiver/TriggerReceiver.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/receiver" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/receiver" />
 
         <source-file
             src="src/android/action/Action.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/action" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/action" />
 
         <source-file
             src="src/android/action/ActionGroup.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/action" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/action" />
 
         <source-file
             src="src/android/trigger/TriggerHandler.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/trigger" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/trigger" />
 
         <source-file
             src="src/android/trigger/TriggerHandlerAt.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/trigger" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/trigger" />
 
         <source-file
             src="src/android/trigger/TriggerHandlerIn.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/trigger" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/trigger" />
 
         <source-file
             src="src/android/trigger/TriggerHandlerEvery.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/trigger" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/trigger" />
 
         <source-file
             src="src/android/util/PluginFileProvider.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/util" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/util" />
 
         <source-file
             src="src/android/util/AssetUtil.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/util" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/util" />
 
         <source-file
             src="src/android/util/CallbackContextUtil.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification/util" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications/util" />
 
         <source-file
             src="src/android/Manager.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications" />
 
         <source-file
             src="src/android/LocalNotificationChannels.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications" />
 
         <source-file
             src="src/android/LocalNotificationRequest.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications" />
 
         <source-file
             src="src/android/Options.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications" />
 
         <source-file
             src="src/android/OptionsTrigger.java"
-            target-dir="src/de/appplant/cordova/plugin/localnotification" />
+            target-dir="src/org/apache/cordova/plugin/localnotifications" />
     </platform>
 
 </plugin>

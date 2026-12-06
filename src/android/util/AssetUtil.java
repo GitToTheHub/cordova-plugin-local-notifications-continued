@@ -20,7 +20,7 @@
  * limitations under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification.util;
+package org.apache.cordova.plugin.localnotifications.util;
 
 import android.content.ContentResolver;
 import android.content.Context;

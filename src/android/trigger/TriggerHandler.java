@@ -20,7 +20,7 @@
  * limitations under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification.trigger;
+package org.apache.cordova.plugin.localnotifications.trigger;
 
 import android.util.Log;
 import java.util.Calendar;
@@ -28,8 +28,8 @@ import java.util.Date;
 
 import org.json.JSONObject;
 
-import de.appplant.cordova.plugin.localnotification.Options;
-import de.appplant.cordova.plugin.localnotification.OptionsTrigger;
+import org.apache.cordova.plugin.localnotifications.Options;
+import org.apache.cordova.plugin.localnotifications.OptionsTrigger;
 
 public abstract class TriggerHandler {
 

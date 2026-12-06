@@ -20,14 +20,14 @@
  * limitations under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification.receiver;
+package org.apache.cordova.plugin.localnotifications.receiver;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 
-import de.appplant.cordova.plugin.localnotification.LocalNotificationRequest;
+import org.apache.cordova.plugin.localnotifications.LocalNotificationRequest;
 
 /**
  * The alarm receiver is triggered when a scheduled alarm is fired. This class

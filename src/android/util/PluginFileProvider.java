@@ -17,7 +17,7 @@
  under the License.
  */
 
-package de.appplant.cordova.plugin.localnotification.util;
+package org.apache.cordova.plugin.localnotifications.util;
 
 import androidx.core.content.FileProvider;
 

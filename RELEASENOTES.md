@@ -2,6 +2,10 @@
 
 ## 1.2.8-dev
 
+**Breaking Changes:**
+
+- refactor(android)!: move native classes to `org.apache.cordova.plugin.localnotifications`. Update direct Java imports and native component references to the previous package.
+
 ## 1.2.7
 
 **Fixes:**

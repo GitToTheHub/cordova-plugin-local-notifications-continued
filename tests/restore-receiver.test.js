@@ -39,7 +39,7 @@ public class NotificationManagerCompat {public static boolean enabled=true;
     'org/json/JSONObject.java': `package org.json;
 public class JSONObject {private final boolean enabled; public JSONObject(boolean e){enabled=e;}
  public boolean getBoolean(String key){return enabled;}}`,
-    'de/appplant/cordova/plugin/localnotification/LocalNotificationChannels.java': `package de.appplant.cordova.plugin.localnotification;
+    'org/apache/cordova/plugin/localnotifications/LocalNotificationChannels.java': `package org.apache.cordova.plugin.localnotifications;
 import android.content.Context; import org.json.JSONObject; import java.util.*;
 public class LocalNotificationChannels {
  public static final Map<String,Integer> reads=new HashMap<>();
@@ -48,7 +48,7 @@ public class LocalNotificationChannels {
  if(id.equals("unreadable"))throw new IllegalStateException("Settings unavailable");
  return id.equals("missing")?null:new JSONObject(!id.startsWith("blocked"));}}
 `,
-    'de/appplant/cordova/plugin/localnotification/Manager.java': `package de.appplant.cordova.plugin.localnotification;
+    'org/apache/cordova/plugin/localnotifications/Manager.java': `package org.apache.cordova.plugin.localnotifications;
 import android.content.*; import java.util.*;
 public class Manager {
  public static List<LocalNotificationRequest> requests; public static Thread loadedOn;
@@ -60,7 +60,7 @@ public class Manager {
  public Editor edit(){return this;} public Editor remove(String k){removed.add(k);return this;} public void apply(){applies++;}
  }
 }`,
-    'de/appplant/cordova/plugin/localnotification/LocalNotificationRequest.java': `package de.appplant.cordova.plugin.localnotification;
+    'org/apache/cordova/plugin/localnotifications/LocalNotificationRequest.java': `package org.apache.cordova.plugin.localnotifications;
 import java.util.*;
 public class LocalNotificationRequest {
  public int scheduled; public Thread scheduledOn; public boolean fail; final int id; final Handler handler; final Options options;
@@ -80,8 +80,8 @@ public class LocalNotificationRequest {
 }`,
     'RestoreReceiverTest.java': `import android.content.*;
 import java.util.*;import java.util.concurrent.TimeUnit;
-import de.appplant.cordova.plugin.localnotification.*;
-import de.appplant.cordova.plugin.localnotification.receiver.RestoreReceiver;
+import org.apache.cordova.plugin.localnotifications.*;
+import org.apache.cordova.plugin.localnotifications.receiver.RestoreReceiver;
 import androidx.core.app.NotificationManagerCompat;
 public class RestoreReceiverTest {
  static void check(boolean ok,String msg){if(!ok)throw new AssertionError(msg);}
