@@ -19,14 +19,14 @@
  * limitations under the License.
  */
 
-#import "APPNotificationOptions.h"
+#import "CDVLocalNotificationOptions.h"
 
 @import UserNotifications;
 
-@interface APPNotificationContent : UNMutableNotificationContent
+@interface CDVLocalNotificationContent : UNMutableNotificationContent
 
 - (id) initWithOptions:(NSDictionary*)dict;
-- (APPNotificationOptions*) options;
+- (CDVLocalNotificationOptions*) options;
 - (UNNotificationRequest*) request;
 
 @end

@@ -1,7 +1,7 @@
 // Compile the production options class and delegate methods against Apple's frameworks.
 #import <Foundation/Foundation.h>
-#import "APPNotificationOptions.h"
-#import "UNNotificationRequest+APPLocalNotification.h"
+#import "CDVLocalNotificationOptions.h"
+#import "UNNotificationRequest+CDVLocalNotifications.h"
 
 NSString * const kAPPGeneralCategory = @"APP_GENERAL";
 
@@ -46,7 +46,7 @@ static void check(BOOL condition, NSString* message) {
 }
 @end
 
-@interface APPLocalNotification : NSObject <UNUserNotificationCenterDelegate> {
+@interface CDVLocalNotifications : NSObject <UNUserNotificationCenterDelegate> {
 @public
     BOOL isActive;
     BOOL deviceready;
@@ -58,7 +58,7 @@ static void check(BOOL condition, NSString* message) {
 - (void)fireEvent:(NSString*)event notification:(UNNotificationRequest*)request;
 - (void)fireEvent:(NSString*)event notification:(UNNotificationRequest*)request data:(NSDictionary*)data;
 @end
-@implementation APPLocalNotification
+@implementation CDVLocalNotifications
 - (instancetype)init { self = [super init]; if (self) { isActive = YES; deviceready = YES; self.events = [NSMutableArray array]; } return self; }
 - (void)fireEvent:(NSString*)event notification:(UNNotificationRequest*)request { [self.events addObject:event]; }
 - (void)fireEvent:(NSString*)event notification:(UNNotificationRequest*)request data:(NSDictionary*)data { [self.events addObject:event]; }
@@ -75,19 +75,19 @@ static NotificationProbe* notification(NSString* plugin, BOOL foreground, BOOL s
 }
 
 int main() { @autoreleasepool {
-    APPNotificationOptions* options = [[APPNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"type": @"calendar" } }];
+    CDVLocalNotificationOptions* options = [[CDVLocalNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"type": @"calendar" } }];
     check(options.trigger == nil, @"no date or interval must use Apple's immediate nil trigger");
-    options = [[APPNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"in": @2, @"unit": @"minute" } }];
+    options = [[CDVLocalNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"in": @2, @"unit": @"minute" } }];
     check([options.trigger isKindOfClass:UNTimeIntervalNotificationTrigger.class], @"relative trigger type");
     check(((UNTimeIntervalNotificationTrigger*)options.trigger).timeInterval == 120, @"relative interval unchanged");
     NSDate* deadline = [NSDate dateWithTimeIntervalSinceNow:30];
-    options = [[APPNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"in": @2, @"unit": @"minute" }, @"relativeTriggerDate": deadline }];
+    options = [[CDVLocalNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"in": @2, @"unit": @"minute" }, @"relativeTriggerDate": deadline }];
     UNTimeIntervalNotificationTrigger* updated = (id)options.trigger;
     check(fabs([updated.nextTriggerDate timeIntervalSinceDate:deadline]) < 0.1, @"text update preserves original relative deadline");
     check(!options.userInfo[@"relativeTriggerDate"], @"internal deadline is omitted from returned options");
     for (NSNumber* delta in @[@120, @0.75, @(-1), @(-10)]) {
         NSDate* date = [NSDate dateWithTimeIntervalSinceNow:delta.doubleValue];
-        options = [[APPNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"at": @([date timeIntervalSince1970] * 1000) } }];
+        options = [[CDVLocalNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"at": @([date timeIntervalSince1970] * 1000) } }];
         UNNotificationTrigger* trigger = options.trigger;
         if (delta.doubleValue > 0) {
             check([trigger isKindOfClass:UNTimeIntervalNotificationTrigger.class], @"future date uses an interval without calendar rounding");
@@ -96,11 +96,11 @@ int main() { @autoreleasepool {
             check(trigger == nil, @"a date accepted by schedule() can become due before native submission");
         }
     }
-    options = [[APPNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"every": @"day", @"at": @1800000000000 } }];
+    options = [[CDVLocalNotificationOptions alloc] initWithDict:@{ @"trigger": @{ @"every": @"day", @"at": @1800000000000 } }];
     check([options.trigger isKindOfClass:UNCalendarNotificationTrigger.class] && options.trigger.repeats, @"daily recurrence stays a repeating calendar trigger");
 
     UNUserNotificationCenter* center = (id)[NSObject new];
-    APPLocalNotification* plugin = [APPLocalNotification new];
+    CDVLocalNotifications* plugin = [CDVLocalNotifications new];
     PreviousDelegate* previous = [PreviousDelegate new];
     plugin.delegate = previous;
     __block NSUInteger completions = 0;

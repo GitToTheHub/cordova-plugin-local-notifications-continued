@@ -5,6 +5,7 @@
 **Breaking Changes:**
 
 - refactor(android)!: move native classes to `org.apache.cordova.plugin.localnotifications`. Update direct Java imports and native component references to the previous package. ([#24](https://github.com/GitToTheHub/cordova-plugin-local-notifications-continued/pull/24))
+- refactor(ios)!: rename the Objective-C entry class to `CDVLocalNotifications`. Update direct native imports and references to the renamed Objective-C classes.
 
 ## 1.2.7
 

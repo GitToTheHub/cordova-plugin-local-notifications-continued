@@ -19,20 +19,20 @@
  * limitations under the License.
  */
 
-#import "APPNotificationContent.h"
+#import "CDVLocalNotificationContent.h"
 
-@interface UNUserNotificationCenter (APPLocalNotification)
+@interface UNUserNotificationCenter (CDVLocalNotifications)
 
 extern NSString * const kAPPGeneralCategory;
 
-typedef NS_ENUM(NSUInteger, APPNotificationType) {
+typedef NS_ENUM(NSUInteger, CDVLocalNotificationType) {
     NotifcationTypeAll = 0,
     NotifcationTypeScheduled = 1,
     NotifcationTypeTriggered = 2,
     NotifcationTypeUnknown = 3
 };
 
-#define APPNotificationType_DEFINED
+#define CDVLocalNotificationType_DEFINED
 
 @property (readonly, getter=getNotifications) NSArray* localNotifications;
 @property (readonly, getter=getNotificationIds) NSArray* localNotificationIds;
@@ -42,14 +42,14 @@ typedef NS_ENUM(NSUInteger, APPNotificationType) {
 - (void) removeActionGroup:(NSString*)identifier;
 - (BOOL) hasActionGroup:(NSString*)identifier;
 
-- (NSArray*) getNotificationIdsByType:(APPNotificationType)type;
+- (NSArray*) getNotificationIdsByType:(CDVLocalNotificationType)type;
 
 - (UNNotificationRequest*) getNotificationWithId:(NSNumber*)id;
-- (APPNotificationType) getTypeOfNotificationWithId:(NSNumber*)id;
+- (CDVLocalNotificationType) getTypeOfNotificationWithId:(NSNumber*)id;
 
 - (NSArray*) getNotificationOptions;
 - (NSArray*) getNotificationOptionsById:(NSArray*)ids;
-- (NSArray*) getNotificationOptionsByType:(APPNotificationType)type;
+- (NSArray*) getNotificationOptionsByType:(CDVLocalNotificationType)type;
 
 - (void) clearNotification:(UNNotificationRequest*)notification;
 - (void) clearNotifications;

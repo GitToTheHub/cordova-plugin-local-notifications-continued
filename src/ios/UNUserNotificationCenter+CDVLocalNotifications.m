@@ -19,14 +19,14 @@
  * limitations under the License.
  */
 
-#import "UNUserNotificationCenter+APPLocalNotification.h"
-#import "UNNotificationRequest+APPLocalNotification.h"
+#import "UNUserNotificationCenter+CDVLocalNotifications.h"
+#import "UNNotificationRequest+CDVLocalNotifications.h"
 
 @import UserNotifications;
 
 NSString * const kAPPGeneralCategory = @"GENERAL";
 
-@implementation UNUserNotificationCenter (APPLocalNotification)
+@implementation UNUserNotificationCenter (CDVLocalNotifications)
 
 #pragma mark -
 #pragma mark NotificationCategory
@@ -178,7 +178,7 @@ NSString * const kAPPGeneralCategory = @"GENERAL";
  * @param type Notification life cycle type.
  * @return [ NSArray<UNNotificationRequest>* ]
  */
-- (NSArray*) getNotificationsByType:(APPNotificationType)type
+- (NSArray*) getNotificationsByType:(CDVLocalNotificationType)type
 {
     switch (type) {
         case NotifcationTypeScheduled:
@@ -213,7 +213,7 @@ NSString * const kAPPGeneralCategory = @"GENERAL";
  * @param type Notification life cycle type.
  * @return [ NSArray<int>* ]
  */
-- (NSArray*) getNotificationIdsByType:(APPNotificationType)type
+- (NSArray*) getNotificationIdsByType:(CDVLocalNotificationType)type
 {
     NSMutableArray* ids = [[NSMutableArray alloc] init];
 
@@ -247,9 +247,9 @@ NSString * const kAPPGeneralCategory = @"GENERAL";
 /**
  * Find notification type by ID.
  * @param notificationId The ID of the notification.
- * @return [ APPNotificationType ]
+ * @return [ CDVLocalNotificationType ]
  */
-- (APPNotificationType) getTypeOfNotificationWithId:(NSNumber*)notificationId
+- (CDVLocalNotificationType) getTypeOfNotificationWithId:(NSNumber*)notificationId
 {
     // Check if triggered
     if ([[self getNotificationIdsByType:NotifcationTypeTriggered] containsObject:notificationId]) return NotifcationTypeTriggered;
@@ -262,7 +262,7 @@ NSString * const kAPPGeneralCategory = @"GENERAL";
 
 /**
  * List of properties from all notifications.
- * @return [ NSArray<APPNotificationOptions*>* ]
+ * @return [ NSArray<CDVLocalNotificationOptions*>* ]
  */
 - (NSArray*) getNotificationOptions
 {
@@ -272,9 +272,9 @@ NSString * const kAPPGeneralCategory = @"GENERAL";
 /**
  * List of properties from all notifications of given type.
  * @param type Notification life cycle type.
- * @return [ NSArray<APPNotificationOptions*>* ]
+ * @return [ NSArray<CDVLocalNotificationOptions*>* ]
  */
-- (NSArray*) getNotificationOptionsByType:(APPNotificationType)type
+- (NSArray*) getNotificationOptionsByType:(CDVLocalNotificationType)type
 {
     NSMutableArray* options = [[NSMutableArray alloc] init];
 
@@ -289,7 +289,7 @@ NSString * const kAPPGeneralCategory = @"GENERAL";
 /**
  * List of properties from given local notifications.
  * @param notificationsIds The ids of the notifications to find.
- * @return [ NSArray<APPNotificationOptions*>* ]
+ * @return [ NSArray<CDVLocalNotificationOptions*>* ]
  */
 - (NSArray*) getNotificationOptionsById:(NSArray*)notificationsIds
 {

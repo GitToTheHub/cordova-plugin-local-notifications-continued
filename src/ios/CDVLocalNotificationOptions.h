@@ -21,7 +21,7 @@
 
 @import UserNotifications;
 
-@interface APPNotificationOptions : NSObject
+@interface CDVLocalNotificationOptions : NSObject
 
 @property (readonly, getter=id)            NSNumber*            id;
 @property (readonly, getter=identifier)    NSString*            identifier;

@@ -21,14 +21,14 @@
 
 // codebeat:disable[TOO_MANY_FUNCTIONS]
 
-#import "APPLocalNotification.h"
-#import "APPNotificationContent.h"
-#import "APPNotificationOptions.h"
-#import "APPNotificationCategory.h"
-#import "UNUserNotificationCenter+APPLocalNotification.h"
-#import "UNNotificationRequest+APPLocalNotification.h"
+#import "CDVLocalNotifications.h"
+#import "CDVLocalNotificationContent.h"
+#import "CDVLocalNotificationOptions.h"
+#import "CDVLocalNotificationCategory.h"
+#import "UNUserNotificationCenter+CDVLocalNotifications.h"
+#import "UNNotificationRequest+CDVLocalNotifications.h"
 
-@interface APPLocalNotification ()
+@interface CDVLocalNotifications ()
 
 @property (strong, nonatomic) UNUserNotificationCenter* center;
 @property (NS_NONATOMIC_IOSONLY, nullable, weak) id <UNUserNotificationCenterDelegate> delegate;
@@ -39,7 +39,7 @@
 
 @end
 
-@implementation APPLocalNotification
+@implementation CDVLocalNotifications
 
 @synthesize deviceready, isActive, eventQueue;
 
@@ -223,7 +223,7 @@
 - (void) ids:(CDVInvokedUrlCommand*)command
 {
     [self.commandDelegate runInBackground:^{
-        APPNotificationType type = NotifcationTypeUnknown;
+        CDVLocalNotificationType type = NotifcationTypeUnknown;
 
         switch ([command.arguments[0] intValue]) {
             case 0:
@@ -266,7 +266,7 @@
 - (void) notifications:(CDVInvokedUrlCommand*)command
 {
     [self.commandDelegate runInBackground:^{
-        APPNotificationType type = NotifcationTypeUnknown;
+        CDVLocalNotificationType type = NotifcationTypeUnknown;
         NSArray* notifications;
 
         switch ([command.arguments[0] intValue]) {
@@ -338,7 +338,7 @@
             // addActions was called
             case 0: {
                 NSArray* actions = [command argumentAtIndex:2];
-                [self->_center addActionGroup:[APPNotificationCategory parse:actions
+                [self->_center addActionGroup:[CDVLocalNotificationCategory parse:actions
                                                                       withId:actionGroupId]];
                 [self execCallback:command];
                 break;
@@ -433,7 +433,7 @@
         return;
     }
 
-    APPNotificationContent* content = [[APPNotificationContent alloc] initWithOptions:options];
+    CDVLocalNotificationContent* content = [[CDVLocalNotificationContent alloc] initWithOptions:options];
     UNNotificationRequest* request = content.request;
     NSString* event = [request wasUpdated] ? @"update" : @"add";
     NSLog(@"Schedule notification, event=%@, trigger=%@, options=%@", event, request.trigger, options);
@@ -498,7 +498,7 @@
         return;
     }
 
-    APPNotificationOptions* notificationOptions = notification.request.options;
+    CDVLocalNotificationOptions* notificationOptions = notification.request.options;
     NSLog(@"Handle notification while app is in foreground: %@", notificationOptions);
     
     if (![notification.request wasUpdated]) {

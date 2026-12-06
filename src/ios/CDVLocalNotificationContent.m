@@ -19,15 +19,15 @@
  * limitations under the License.
  */
 
-#import "APPNotificationContent.h"
-#import "APPNotificationOptions.h"
+#import "CDVLocalNotificationContent.h"
+#import "CDVLocalNotificationOptions.h"
 #import <objc/runtime.h>
 
 @import UserNotifications;
 
 static char optionsKey;
 
-@implementation APPNotificationContent : UNMutableNotificationContent
+@implementation CDVLocalNotificationContent : UNMutableNotificationContent
 
 #pragma mark -
 #pragma mark Init
@@ -68,14 +68,14 @@ static char optionsKey;
 /**
  * The options used to initialize the notification.
  *
- * @return [ APPNotificationOptions* ] options
+ * @return [ CDVLocalNotificationOptions* ] options
  */
-- (APPNotificationOptions*) options
+- (CDVLocalNotificationOptions*) options
 {
-    APPNotificationOptions* options = [self getOptions];
+    CDVLocalNotificationOptions* options = [self getOptions];
 
     if (!options) {
-        options = [[APPNotificationOptions alloc]
+        options = [[CDVLocalNotificationOptions alloc]
                    initWithDict:[self userInfo]];
 
         [self setOptions:options];
@@ -91,7 +91,7 @@ static char optionsKey;
  */
 - (UNNotificationRequest*) request
 {
-    APPNotificationOptions* options = [self getOptions];
+    CDVLocalNotificationOptions* options = [self getOptions];
     
     UNNotificationTrigger* trigger = options.trigger;
     if (self.userInfo[@"trigger"][@"in"] && !self.userInfo[@"relativeTriggerDate"] &&
@@ -113,9 +113,9 @@ static char optionsKey;
 /**
  * The options used to initialize the notification.
  *
- * @return [ APPNotificationOptions* ]
+ * @return [ CDVLocalNotificationOptions* ]
  */
-- (APPNotificationOptions*) getOptions
+- (CDVLocalNotificationOptions*) getOptions
 {
     return objc_getAssociatedObject(self, &optionsKey);
 }
@@ -123,7 +123,7 @@ static char optionsKey;
 /**
  * Set the options used to initialize the notification.
  */
-- (void) setOptions:(APPNotificationOptions*)options
+- (void) setOptions:(CDVLocalNotificationOptions*)options
 {
     objc_setAssociatedObject(self, &optionsKey, options, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }

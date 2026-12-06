@@ -19,10 +19,14 @@
  * limitations under the License.
  */
 
+#import "CDVLocalNotificationOptions.h"
+
 @import UserNotifications;
 
-@interface APPNotificationCategory : NSObject
+@interface UNNotificationRequest (CDVLocalNotifications)
 
-+ (UNNotificationCategory*) parse:(NSArray*)list withId:(NSString*)groupId;
+- (CDVLocalNotificationOptions*) options;
+- (BOOL) wasUpdated;
+- (NSString*) encodeToJSON;
 
 @end

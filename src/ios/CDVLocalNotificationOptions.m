@@ -19,8 +19,8 @@
  * limitations under the License.
  */
 
-#import "APPNotificationOptions.h"
-#import "UNUserNotificationCenter+APPLocalNotification.h"
+#import "CDVLocalNotificationOptions.h"
+#import "UNUserNotificationCenter+CDVLocalNotifications.h"
 
 @import CoreLocation;
 @import UserNotifications;
@@ -28,14 +28,14 @@
 // Maps these crap where Sunday is the 1st day of the week
 static NSInteger WEEKDAYS[8] = { 0, 2, 3, 4, 5, 6, 7, 1 };
 
-@interface APPNotificationOptions ()
+@interface CDVLocalNotificationOptions ()
 
 // The dictionary which contains all notification properties
 @property(nonatomic, retain) NSDictionary* dict;
 
 @end
 
-@implementation APPNotificationOptions : NSObject
+@implementation CDVLocalNotificationOptions : NSObject
 
 @synthesize dict;
 
@@ -45,7 +45,7 @@ static NSInteger WEEKDAYS[8] = { 0, 2, 3, 4, 5, 6, 7, 1 };
 /**
  * Initialize by using the given property values.
  * @param dictionary A key-value property map.
- * @return [ APPNotificationOptions ]
+ * @return [ CDVLocalNotificationOptions ]
  */
 - (id) initWithDict:(NSDictionary*)dictionary
 {

@@ -19,21 +19,21 @@
  * limitations under the License.
  */
 
-#import "APPNotificationOptions.h"
-#import "UNNotificationRequest+APPLocalNotification.h"
-#import "APPNotificationContent.h"
+#import "CDVLocalNotificationOptions.h"
+#import "UNNotificationRequest+CDVLocalNotifications.h"
+#import "CDVLocalNotificationContent.h"
 #import <objc/runtime.h>
 
 @import UserNotifications;
 
 static char optionsKey;
 
-@implementation UNNotificationRequest (APPLocalNotification)
+@implementation UNNotificationRequest (CDVLocalNotifications)
 
 /**
  * Get associated option object
  */
-- (APPNotificationOptions*) getOptions
+- (CDVLocalNotificationOptions*) getOptions
 {
     return objc_getAssociatedObject(self, &optionsKey);
 }
@@ -41,7 +41,7 @@ static char optionsKey;
 /**
  * Set associated option object
  */
-- (void) setOptions:(APPNotificationOptions*)options
+- (void) setOptions:(CDVLocalNotificationOptions*)options
 {
     objc_setAssociatedObject(self, &optionsKey,
                              options, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -50,12 +50,12 @@ static char optionsKey;
 /**
  * The options provided by the plug-in.
  */
-- (APPNotificationOptions*) options
+- (CDVLocalNotificationOptions*) options
 {
-    APPNotificationOptions* options = [self getOptions];
+    CDVLocalNotificationOptions* options = [self getOptions];
 
     if (!options) {
-        options = [[APPNotificationOptions alloc]
+        options = [[CDVLocalNotificationOptions alloc]
                    initWithDict:[self.content userInfo]];
 
         [self setOptions:options];

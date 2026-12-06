@@ -8,7 +8,7 @@ This is an independent Cordova plugin, not an official Apache Software Foundatio
 
 Follow the [Cordova plugin development guide](https://cordova.apache.org/docs/en/latest/guide/hybrid/plugins/index.html), the [Android plugin guide](https://cordova.apache.org/docs/en/latest/guide/platforms/android/plugin.html), and the [iOS plugin guide](https://cordova.apache.org/docs/en/latest/guide/platforms/ios/plugin.html). Use these guides as the source for Cordova requirements and conventions.
 
-This plugin uses `org.apache.cordova.plugin.localnotifications` as its Android Java package.
+This plugin uses `org.apache.cordova.plugin.localnotifications` as its Android Java package. On iOS, the Objective-C entry class is `CDVLocalNotifications`, with `CDVLocalNotification` as the prefix for its supporting classes.
 
 ## Commit Messages
 

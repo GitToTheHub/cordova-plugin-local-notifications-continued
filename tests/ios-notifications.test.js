@@ -11,7 +11,7 @@ test('iOS native triggers and notification delegate ownership', { skip: process.
     const ios = path.join(root, 'src/ios');
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'local-notifications-ios-'));
     t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
-    const source = fs.readFileSync(path.join(ios, 'APPLocalNotification.m'), 'utf8');
+    const source = fs.readFileSync(path.join(ios, 'CDVLocalNotifications.m'), 'utf8');
     const methods = ['- (BOOL) isPluginNotification:',
         '- (void) userNotificationCenter:(UNUserNotificationCenter *)center\n        willPresentNotification:',
         '- (void) userNotificationCenter:(UNUserNotificationCenter *)center\n didReceiveNotificationResponse:'];
@@ -25,19 +25,19 @@ test('iOS native triggers and notification delegate ownership', { skip: process.
     fs.writeFileSync(path.join(tmp, 'notification-delegates.inc'), extracted.join('\n\n'));
     // Location triggers are iOS-only. Keep all date/time methods unchanged while
     // replacing the untested location method for this macOS command-line probe.
-    const optionsSource = fs.readFileSync(path.join(ios, 'APPNotificationOptions.m'), 'utf8');
+    const optionsSource = fs.readFileSync(path.join(ios, 'CDVLocalNotificationOptions.m'), 'utf8');
     const regionStart = optionsSource.indexOf('- (UNLocationNotificationTrigger*) triggerWithRegion');
     assert.notEqual(regionStart, -1);
     const regionEnd = optionsSource.indexOf('\n}', regionStart) + 2;
     const hostOptions = optionsSource.slice(0, regionStart) +
         '- (UNNotificationTrigger*) triggerWithRegion { [NSException raise:NSInternalInconsistencyException format:@"Location is not part of this probe"]; return nil; }' +
         optionsSource.slice(regionEnd);
-    fs.writeFileSync(path.join(tmp, 'APPNotificationOptions.m'), hostOptions);
+    fs.writeFileSync(path.join(tmp, 'CDVLocalNotificationOptions.m'), hostOptions);
     const binary = path.join(tmp, 'probe');
     const compile = spawnSync('xcrun', ['clang', '-fobjc-arc', '-fmodules',
         `-fmodules-cache-path=${path.join(tmp, 'modules')}`, '-framework', 'Foundation',
         '-framework', 'UserNotifications', '-framework', 'CoreLocation', '-I', ios, '-I', tmp,
-        path.join(tmp, 'APPNotificationOptions.m'), path.join(ios, 'UNNotificationRequest+APPLocalNotification.m'),
+        path.join(tmp, 'CDVLocalNotificationOptions.m'), path.join(ios, 'UNNotificationRequest+CDVLocalNotifications.m'),
         path.join(root, 'tests/ios/notification-delivery-probe.m'), '-o', binary], { encoding: 'utf8' });
     assert.equal(compile.status, 0, compile.stderr);
     const run = spawnSync(binary, [], { encoding: 'utf8' });
